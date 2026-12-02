@@ -1,0 +1,12 @@
+.hero-crystal { animation: orbit-turn 46s linear infinite; }
+.arrival-crystal { animation: delivered 2.5s ease-in forwards; }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+@keyframes delivered {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  45% { opacity: .95; transform: translate(-27px, 50px) rotate(19deg); }
+  100% { opacity: 0; transform: translate(29px, 225px) rotate(69deg) scale(.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
+

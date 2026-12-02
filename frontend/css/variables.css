@@ -1,0 +1,16 @@
+:root {
+  color-scheme: dark;
+  --night: #08182f;
+  --deep: #132d4f;
+  --white: #f5f9ff;
+  --ice: #a8d8ff;
+  --mist: #a5bad2;
+  --gold: #e8ce9c;
+  --lavender: #d5c5ff;
+  --line: rgba(142, 179, 219, .26);
+  --glass: rgba(20, 42, 72, .7);
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  --shell: 1120px;
+}
+

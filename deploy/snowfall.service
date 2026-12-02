@@ -1,0 +1,26 @@
+[Unit]
+Description=Snowfall BUPT H5
+After=network.target
+
+[Service]
+Type=simple
+User=snowfall
+Group=snowfall
+WorkingDirectory=/opt/snowfall-bupt
+EnvironmentFile=/etc/snowfall.env
+ExecStartPre=/opt/snowfall-bupt/.venv/bin/python -m scripts.init_db
+ExecStart=/opt/snowfall-bupt/.venv/bin/gunicorn --workers 2 --threads 2 --bind 127.0.0.1:8000 --timeout 30 --no-control-socket --error-logfile - backend.app:app
+Restart=on-failure
+RestartSec=3
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/snowfall-bupt/data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
